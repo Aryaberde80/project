@@ -1,124 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Page</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            color: #333;
-        }
-        
-        header {
-            background-color: #4CAF50;
-            color: white;
-            padding: 20px;
-            text-align: center;
-        }
-        
-        main {
-            max-width: 800px;
-            margin: 20px auto;
-            padding: 20px;
-        }
-        
-        h1 {
-            margin-bottom: 20px;
-        }
-        
-        p {
-            margin-bottom: 15px;
-        }
-        
-        .ronaldo-section {
-            margin-top: 40px;
-        }
-        
-        .ronaldo-section h2 {
-            text-align: center;
-            color: #4CAF50;
-            margin-bottom: 30px;
-            font-size: 2rem;
-        }
-        
-        .ronaldo-image-container {
-            display: flex;
-            justify-content: center;
-            margin: 30px 0;
-        }
-        
-        .ronaldo-image {
-            max-width: 100%;
-            height: auto;
-            width: 400px;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        
-        .ronaldo-image:hover {
-            transform: scale(1.05);
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
-        }
-        
-        /* Tablet view */
-        @media (max-width: 768px) {
-            .ronaldo-image {
-                width: 300px;
-            }
-            
-            .ronaldo-section h2 {
-                font-size: 1.5rem;
-            }
-        }
-        
-        /* Mobile view */
-        @media (max-width: 480px) {
-            .ronaldo-image {
-                width: 100%;
-                max-width: 250px;
-            }
-            
-            .ronaldo-section h2 {
-                font-size: 1.2rem;
-            }
-            
-            main {
-                padding: 15px;
-                margin: 10px;
-            }
-        }
-    </style>
-</head>
-<body>
-    <header>
-        <h1>Welcome to My Page</h1>
-        <h2>Basic HTML Template</h2>
-        <h3>ARYA</h3>
-        <a href="https://www.google.com" target="_blank">GOOGLE</a>
-    
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flappy Bird</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <div class="game-panel">
+        <header class="hud">
+          <div class="scorebox">
+            <span class="label">Score</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="scorebox best-box">
+            <span class="label">Best</span>
+            <strong id="best">0</strong>
+          </div>
+        </header>
 
-    </header>
-    
-    <main>
-        <h1>Hello World</h1>
-        <p>This is a basic HTML page template. You can customize it with your own content.</p>
-        <p>Add your own text, images, and styling to make it unique.</p>
-        
-        <section class="ronaldo-section">
-            <h2>Cristiano Ronaldo</h2>
-            <div class="ronaldo-image-container">
-                <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcS3-qUFHc6o5XswicZQl5jKr5cIVdGxgeLQIpUAJ1p_uPEw7AkUVT_ExNQFEeVPAJgFK43j0ug13MfDoEg6iI5tyMWZYNSpCZwYz8wHhPC1affM4V1PrVL-V37f1IvbBF6zPgv9txQuJyY&s=19" alt="Cristiano Ronaldo" class="ronaldo-image" loading="lazy">
+        <div class="game-wrap">
+          <canvas id="gameCanvas" width="420" height="640" aria-label="Flappy Bird game area"></canvas>
+
+          <div id="overlay" class="overlay">
+            <div class="overlay-card">
+              <h1 id="overlayTitle">Flappy Bird</h1>
+              <p id="overlayText">Tap, click, or press Space to start</p>
             </div>
-        </section>
+          </div>
+        </div>
+      </div>
     </main>
-</body>
+
+    <script src="script.js"></script>
+  </body>
 </html>

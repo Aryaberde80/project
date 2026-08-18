@@ -1,0 +1,152 @@
+:root {
+  --bg-1: #79d2ff;
+  --bg-2: #d7f5ff;
+  --panel: rgba(17, 24, 39, 0.72);
+  --panel-border: rgba(255, 255, 255, 0.2);
+  --score-bg: rgba(15, 23, 42, 0.7);
+  --primary: #ffd54a;
+  --primary-strong: #ffb703;
+  --accent: #ff6b6b;
+  --ground: #8ad36a;
+  --ground-dark: #69a94e;
+  --shadow: rgba(15, 23, 42, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(180deg, var(--bg-2) 0%, var(--bg-1) 52%, #52b4ff 100%);
+  color: #fff;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.app-shell {
+  width: min(100%, 500px);
+}
+
+.game-panel {
+  background: rgba(15, 23, 42, 0.28);
+  border: 1px solid var(--panel-border);
+  border-radius: 24px;
+  padding: 16px;
+  box-shadow: 0 18px 45px var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.scorebox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 92px;
+  background: var(--score-bg);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 8px 12px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+.label {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.scorebox strong {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  line-height: 1;
+  margin-top: 4px;
+}
+
+.game-wrap {
+  position: relative;
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 4px rgba(16, 24, 40, 0.18);
+  touch-action: manipulation;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 80vh;
+  aspect-ratio: 420 / 640;
+  background: linear-gradient(180deg, #7ad7ff 0%, #a5ecff 45%, #d9f5ff 100%);
+  border-radius: 20px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(15, 23, 42, 0.18);
+  transition: opacity 0.2s ease;
+}
+
+.overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.overlay-card {
+  text-align: center;
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 18px;
+  padding: 18px 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.overlay-card h1 {
+  margin: 0 0 8px;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.overlay-card p {
+  margin: 0;
+  font-size: 0.98rem;
+  opacity: 0.9;
+}
+
+@media (max-width: 420px) {
+  body {
+    padding: 14px;
+  }
+
+  .game-panel {
+    padding: 12px;
+  }
+
+  .hud {
+    gap: 8px;
+  }
+
+  .scorebox {
+    min-width: 76px;
+  }
+}
